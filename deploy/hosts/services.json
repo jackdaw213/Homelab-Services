@@ -1,0 +1,44 @@
+{
+  "hostname": "arch-server",
+  "disk_gib": [
+    40,
+    200
+  ],
+  "groups": [
+    "wheel",
+    "kvm",
+    "docker"
+  ],
+  "cmdline": "loglevel=3 quiet zswap.enabled=0 i915.enable_guc=3",
+  "packages": [
+    "intel-media-driver",
+    "intel-gpu-tools",
+    "libva",
+    "nvtop",
+    "fuse2",
+    "github-cli",
+    "python-msgpack"
+  ],
+  "aur": [
+    "mergerfs"
+  ],
+  "nfs": [
+    {
+      "export": "/mnt/Main/media",
+      "mount": "/mnt/lab_data",
+      "options": "defaults,_netdev"
+    },
+    {
+      "export": "/mnt/Main/personal",
+      "mount": "/mnt/personal",
+      "options": "defaults,_netdev"
+    }
+  ],
+  "enable": [],
+  "repos": [
+    {
+      "self": true,
+      "dest": "Homelab_Services"
+    }
+  ]
+}

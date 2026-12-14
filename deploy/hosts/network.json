@@ -1,0 +1,28 @@
+{
+  "hostname": "network-server",
+  "disk_gib": [
+    16,
+    100
+  ],
+  "groups": [
+    "wheel",
+    "uucp",
+    "docker"
+  ],
+  "cmdline": "loglevel=3 quiet zswap.enabled=0",
+  "packages": [
+    "bind"
+  ],
+  "aur": [],
+  "nfs": [],
+  "enable": [
+    "systemd-resolved"
+  ],
+  "repos": [
+    {
+      "url": "https://github.com/jackdaw213/Homelab-Network.git",
+      "dest": "Homelab_Network"
+    }
+  ],
+  "resolv_conf": "/run/systemd/resolve/resolv.conf"
+}

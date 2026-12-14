@@ -1,0 +1,9 @@
+[Unit]
+Description=Copy service state to the NAS (Main/appdata), profile %i
+After=docker.service network-online.target
+Wants=network-online.target
+RequiresMountsFor=/mnt/appdata
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/homelab-backup %i

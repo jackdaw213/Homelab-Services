@@ -9,8 +9,8 @@ services:
             - /etc/ssl/certs:/etc/ssl/certs:ro
             - /etc/ca-certificates/extracted:/etc/ca-certificates/extracted:ro
             - ./config:/config
-            - /mnt/lab_data/tvseries:/tv
-            - /mnt/lab_data/downloads:/downloads
+            # one mount for library + downloads: imports hardlink instead of copy
+            - /mnt/lab_data:/data
         environment:
             - PUID=1000
             - PGID=1000

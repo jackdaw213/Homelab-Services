@@ -7,7 +7,8 @@ services:
       - MYSQL_ROOT_PASSWORD=${INIT_SEAFILE_MYSQL_ROOT_PASSWORD}
       - MYSQL_LOG_CONSOLE=true
     volumes:
-      - /mnt/lab_data/Seafile/mysql-db:/var/lib/mysql
+      # local SSD: databases stay off NFS; the nightly backup copies a dump to appdata
+      - ./config/mysql-db:/var/lib/mysql
     networks:
       - seafile-net
 
@@ -36,7 +37,7 @@ services:
       # host CA store: OpenSSL reads both the bundle and the per-cert files
       - /etc/ssl/certs:/etc/ssl/certs:ro
       - /etc/ca-certificates/extracted:/etc/ca-certificates/extracted:ro
-      - /mnt/lab_data/Seafile/data:/shared
+      - /mnt/personal/seafile:/shared
     environment:
       - SEAFILE_MYSQL_DB_HOST=db
       - SEAFILE_MYSQL_DB_PORT=3306

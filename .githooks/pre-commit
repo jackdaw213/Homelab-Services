@@ -1,0 +1,2 @@
+#!/bin/bash
+exec make -C "$(git rev-parse --show-toplevel)" check

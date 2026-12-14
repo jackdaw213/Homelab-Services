@@ -1,14 +1,10 @@
 #!/bin/bash
+# Remove every container, then start each stack folder of this repo.
+cd "$(dirname "$0")" || exit 1
+./down.sh
 
-docker stop $(docker ps -aq)
-docker rm $(docker ps -aq)
-
-# Find all subdirectories containing a docker-compose.yml file
-subfolders=$(find . -type f -name "docker-compose.yml" -exec dirname {} \;)
-
-# Iterate over each subfolder and start docker-compose
-for folder in $subfolders; do
+for folder in */; do
+    [[ -f $folder/docker-compose.yml ]] || continue
     echo "Starting docker-compose in $folder"
     (cd "$folder" && docker compose up -d)
 done
-

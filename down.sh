@@ -1,4 +1,4 @@
 #!/bin/bash
-
-docker stop $(docker ps -aq)
-docker rm $(docker ps -aq)
+# Stop and remove every container on this host.
+mapfile -t ids < <(docker ps -aq)
+((${#ids[@]})) && docker stop "${ids[@]}" && docker rm "${ids[@]}"

@@ -1,0 +1,16 @@
+agent: 1
+bios: ovmf
+boot: order=scsi0;net0
+cores: 2
+cpu: host,flags=+pdpe1gb
+efidisk0: local-lvm:vm-101-disk-0,efitype=4m,pre-enrolled-keys=1,size=4M
+machine: q35
+memory: 1024
+name: network-server
+net0: virtio=XX:XX:XX:XX:XX:XX,bridge=vmbr0,firewall=1
+numa: 0
+onboot: 1
+ostype: l26
+scsi0: local-lvm:vm-101-disk-1,discard=on,iothread=1,size=20G,ssd=1
+scsihw: virtio-scsi-single
+sockets: 1

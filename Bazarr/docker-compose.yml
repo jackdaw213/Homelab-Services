@@ -11,8 +11,9 @@ services:
         - /etc/ssl/certs:/etc/ssl/certs:ro
         - /etc/ca-certificates/extracted:/etc/ca-certificates/extracted:ro
         - ./config:/config
-        - /mnt/lab_data/tvseries:/tv
-        - /mnt/lab_data/movies:/movies
+        # same paths as Sonarr/Radarr report
+        - /mnt/lab_data/tvseries:/data/tvseries
+        - /mnt/lab_data/movies:/data/movies
         ports:
         - 6767:6767
         restart: unless-stopped
