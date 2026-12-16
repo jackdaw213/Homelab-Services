@@ -5,7 +5,7 @@ Click on your profile pic on the top right corner -> Administration -> Settings
 2. Video Transcoding Settings
     - Preset -> Medium
     - Hardware Acceleration
-        - Nvidia
+        - Nvidia (for a future NVIDIA GPU; the server has no NVIDIA GPU)
             - Acceleration API -> NVENC
             - Turn on "Hardware decoding" and "Temporal AQ"
         - Intel

@@ -24,9 +24,9 @@ The web vault lives at the same URL.
    `<arch-server IP>:8222`, request a Let's Encrypt cert, Force SSL,
    WebSockets support on. No DNS change needed (AdGuard already rewrites
    `*.jackdawmd.duckdns.org` to NPM; DuckDNS serves the wildcard publicly).
-6. Open the web vault, create your account while `SIGNUPS_ALLOWED=true`.
-7. Close signups: in `docker-compose.yml` set `SIGNUPS_ALLOWED=false`, then
-   `docker compose up -d` again.
+6. Open the web vault and log in. A rebuild restores the account from the
+   backup; there is no signup step.
+7. Signups stay closed: `docker-compose.yml` sets `SIGNUPS_ALLOWED=false`.
 8. Enable 2FA in the vault (TOTP or WebAuthn — no SMTP needed).
 
 No SMTP is configured: no email invites, no login alerts, and a lost master

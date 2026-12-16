@@ -26,7 +26,8 @@ files are copied (about 1 to 20 s after the first run).
 1. Proxmox: if the VM is gone, re-create it from `deploy/proxmox/<id>.conf`. Git tracks only
    `<id>.conf.example`; the real file with the MAC address is git-ignored (copies: the operator's PC and
    `/etc/pve/qemu-server/` on the Proxmox host). Keep the
-   MAC address: the router gives the IP by MAC. Attach the Arch ISO and boot it.
+   MAC address: the router gives the IP by MAC. Host and VM setup details: `deploy/proxmox-host.md`.
+   Storage layout and TRIM: `deploy/storage.md`. Attach the Arch ISO and boot it.
 2. On the ISO, as root:
    ```
    pacman -Sy --noconfirm git
@@ -40,6 +41,7 @@ files are copied (about 1 to 20 s after the first run).
    ```
    sudo homelab-restore services                            # or: network
    ```
+   Step 2 installed `deploy/restore.sh` as `/usr/local/sbin/homelab-restore`.
    It checks `LAST_BACKUP`, copies the state back, creates `main_net`, starts all stacks and
    prints a status table.
 

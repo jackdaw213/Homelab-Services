@@ -1,7 +1,7 @@
 ## Setup
 Click on the top left corner -> Dashboard
 1. Playback - Transcoding
-    - Nvidia
+    - Nvidia (for a future NVIDIA GPU; the server has no NVIDIA GPU)
         - Hardware acceleration -> Nvidia NVENC
         - Enable hardware decoding for (turn these on):
             - HEVC 

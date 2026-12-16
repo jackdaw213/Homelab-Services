@@ -15,7 +15,6 @@
     "intel-gpu-tools",
     "libva",
     "nvtop",
-    "fuse2",
     "github-cli",
     "python-msgpack"
   ],

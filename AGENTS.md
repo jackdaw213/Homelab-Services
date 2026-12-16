@@ -9,7 +9,8 @@ arch-server and network-server (VM 101; its stacks live in the repo Homelab-Netw
 - `start.sh` / `down.sh`: start or remove all stacks on arch-server.
 - `deploy/`: `install.py` (Arch ISO installer), `restore.sh`, `backup.sh`, `hosts/*.json`
   (profiles `services`, `network`), `files/` (copied into `/`), `systemd/`, `proxmox/`, `tests/`.
-  Runbook: `deploy/README.md`.
+  Runbooks: `deploy/README.md` (rebuild), `deploy/proxmox-host.md` (host and VM setup),
+  `deploy/storage.md` (storage, TRIM, VM repair).
 
 ## Gate
 `make check` (shellcheck, py_compile, pytest, `docker compose config`). Hook: `.githooks/pre-commit`
