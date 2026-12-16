@@ -13,6 +13,8 @@ spec = importlib.util.spec_from_file_location("install", DEPLOY / "install.py")
 install = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(install)
 
+TEST_NAS = "192.0.2.10"  # documentation range (RFC 5737), not a lab address
+
 
 @pytest.mark.parametrize("profile", install.PROFILES)
 def test_profile_merges_common(profile):
@@ -27,14 +29,14 @@ def test_profile_merges_common(profile):
 
 @pytest.mark.parametrize("profile", install.PROFILES)
 def test_fstab_has_appdata_automount(profile):
-    cfg = install.load_profile(profile)
+    cfg = install.load_profile(profile) | {"nas": TEST_NAS}
     lines = install.fstab_lines(cfg, drill=False)
     appdata = [line for line in lines if "/mnt/appdata" in line]
     assert len(appdata) == 1 and "x-systemd.automount" in appdata[0]
 
 
 def test_drill_mounts_everything_read_only():
-    cfg = install.load_profile("services")
+    cfg = install.load_profile("services") | {"nas": TEST_NAS}
     lines = install.fstab_lines(cfg, drill=True)
     assert lines and all(",ro " in line for line in lines)
 
@@ -51,12 +53,13 @@ def test_authorized_keys_present():
     assert any(k.startswith("ssh-ed25519 ") for k in keys)
 
 
-def test_no_mac_address_in_tracked_files():
-    # The repo is public: real VM configs stay git-ignored, only *.example files are tracked.
+def test_no_mac_or_lan_ip_in_tracked_files():
+    # The repo becomes public: real VM configs stay git-ignored (only *.example files are
+    # tracked), and LAN addresses are arguments or placeholders such as `<NAS IP>`.
     repo = DEPLOY.parent
-    files = subprocess.run(["git", "ls-files"], cwd=repo, check=True, capture_output=True,
-                           text=True).stdout.split()
-    mac = re.compile(r"\b([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b")
-    hits = [f for f in files if (repo / f).is_file()
-            and mac.search((repo / f).read_text(errors="ignore"))]
-    assert not hits, f"real MAC address in tracked files (use a git-ignored file + .example): {hits}"
+    files = subprocess.run(["git", "ls-files", "-z"], cwd=repo, check=True, capture_output=True,
+                           text=True).stdout.split("\0")
+    private = re.compile(r"\b([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b")
+    hits = [f for f in files if f and (repo / f).is_file()
+            and private.search((repo / f).read_text(errors="ignore"))]
+    assert not hits, f"MAC or LAN IP in tracked files (use a placeholder or a git-ignored file): {hits}"

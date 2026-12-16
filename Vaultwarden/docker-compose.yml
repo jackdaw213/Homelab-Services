@@ -9,7 +9,7 @@ services:
       - "8222:80"
     environment:
       - DOMAIN=https://vaultwarden.jackdawmd.duckdns.org
-      - SIGNUPS_ALLOWED=true   # flip to false after your account exists (see README)
+      - SIGNUPS_ALLOWED=false  # true only while you create the first account (see README)
       - ADMIN_TOKEN=${VAULTWARDEN_ADMIN_TOKEN}
       - TZ=Australia/Melbourne
     volumes:

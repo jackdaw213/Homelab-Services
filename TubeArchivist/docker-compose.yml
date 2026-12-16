@@ -16,15 +16,13 @@ services:
     environment:
       - ES_URL=http://archivist-es:9200     # needs protocol e.g. http and port
       - REDIS_CON=redis://archivist-redis:6379   # v0.5+ single variable
-      - HOST_UID=1000
-      - HOST_GID=1000
       - TA_HOST=https://tubearchivist.jackdawmd.duckdns.org/         # set your host name
       - TA_USERNAME=${USER}           # your initial TA credentials
       - TA_PASSWORD=${PASS}              # your initial TA credentials
       - ELASTIC_PASSWORD=${PASS}         # matching Elasticsearch password
       - TZ=Australia/Melbourne                 # set your time zone
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health/"]
       interval: 2m
       timeout: 10s
       retries: 3
@@ -43,7 +41,7 @@ services:
     depends_on:
       - archivist-es
   archivist-es:
-    image: bbilly1/tubearchivist-es         # only for amd64, or use official es 8.16.0
+    image: bbilly1/tubearchivist-es         # only for amd64, or use official es 9.5.5
     container_name: archivist-es
     restart: unless-stopped
     environment:

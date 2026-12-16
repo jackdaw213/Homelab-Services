@@ -24,13 +24,14 @@ files are copied (about 1 to 20 s after the first run).
 ## Rebuild a VM
 
 1. Proxmox: if the VM is gone, re-create it from `deploy/proxmox/<id>.conf`. Git tracks only
-   `<id>.conf.example`; the real file with the MAC address stays on the PC (git-ignored). Keep the
+   `<id>.conf.example`; the real file with the MAC address is git-ignored (copies: the operator's PC and
+   `/etc/pve/qemu-server/` on the Proxmox host). Keep the
    MAC address: the router gives the IP by MAC. Attach the Arch ISO and boot it.
 2. On the ISO, as root:
    ```
    pacman -Sy --noconfirm git
    git clone https://<github-token>@github.com/jackdaw213/Homelab-Services.git
-   python Homelab-Services/deploy/install.py services      # or: network
+   python Homelab-Services/deploy/install.py services --nas <NAS IP>   # or: network
    ```
    It asks you to type `erase /dev/sda` and a password for `jackdaw`, then installs and reboots.
    Before that, in Proxmox, remove the ISO (CD/DVD → "Do not use any media"): a reboot from
@@ -42,7 +43,7 @@ files are copied (about 1 to 20 s after the first run).
    It checks `LAST_BACKUP`, copies the state back, creates `main_net`, starts all stacks and
    prints a status table.
 
-Restore drill (test VM): `install.py <profile> --drill` (NFS read-only, no backup timer), then
+Restore drill (test VM): `install.py <profile> --nas <NAS IP> --drill` (NFS read-only, no backup timer), then
 `homelab-restore <profile> --only "Vaultwarden Memos"`.
 
 ## Sonarr / Radarr imports

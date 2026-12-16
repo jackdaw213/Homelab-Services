@@ -21,7 +21,7 @@ The web vault lives at the same URL.
    ```
 4. `docker compose up -d`
 5. Nginx Proxy Manager: proxy host `vaultwarden.jackdawmd.duckdns.org` →
-   `<LAN-IP>:8222`, request a Let's Encrypt cert, Force SSL,
+   `<arch-server IP>:8222`, request a Let's Encrypt cert, Force SSL,
    WebSockets support on. No DNS change needed (AdGuard already rewrites
    `*.jackdawmd.duckdns.org` to NPM; DuckDNS serves the wildcard publicly).
 6. Open the web vault, create your account while `SIGNUPS_ALLOWED=true`.
@@ -35,18 +35,9 @@ password has no reset path. Keep an encrypted vault export
 
 ## Backup
 
-The built-in command runs `VACUUM INTO` (safe while the container runs) and
-writes `db_YYYYMMDD_HHMMSS.sqlite3` into the data folder. Daily cron as
-`jackdaw` on arch-server:
-```
-mkdir -p /mnt/lab_data/vaultwarden-backups   # once
-docker exec vaultwarden /vaultwarden backup
-cp ./data/db_*.sqlite3 /mnt/lab_data/vaultwarden-backups/
-```
-
-Restore: stop the container, rename the snapshot to `db.sqlite3` in `./data`,
-delete any stale `db.sqlite3-wal`, start the container. Attachments and `sends`
-live in `./data` too — back the whole folder up if you use attachments.
+The nightly `homelab-backup@services` (`deploy/backup.sh`) stops this stack and copies the whole
+folder, `./data` included, to `/mnt/appdata/services/`. Restore one stack:
+`sudo homelab-restore services --only Vaultwarden` (`deploy/README.md`).
 
 ## Bulk URI match fix
 

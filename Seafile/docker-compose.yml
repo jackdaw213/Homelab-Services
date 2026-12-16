@@ -21,14 +21,14 @@ services:
       - seafile-net
 
   redis:
-    image: redis:6.2-alpine
+    image: redis
     container_name: seafile-redis
     restart: unless-stopped
     networks:
       - seafile-net
 
   seafile:
-    image: seafileltd/seafile-mc:14.0.9
+    image: seafileltd/seafile-mc:14.0.12
     container_name: seafile
     restart: unless-stopped
     ports:

@@ -2,10 +2,11 @@
 """Install a home lab VM from the Arch ISO.
 
 Usage (as root on the Arch ISO, from a copy of this repo):
-    python deploy/install.py services        # arch-server (VM 100)
-    python deploy/install.py network         # network-server (VM 101)
+    python deploy/install.py services --nas <NAS IP>   # arch-server (VM 100)
+    python deploy/install.py network --nas <NAS IP>    # network-server (VM 101)
 
 Options:
+    --nas ADDRESS     NAS (TrueNAS VM 103) address for the NFS lines in /etc/fstab
     --disk /dev/sdX   target disk (default /dev/sda); everything on it is erased
     --drill           restore test: NFS mounts read-only, no backup timer
     --no-reboot       stay in the ISO after the install
@@ -203,12 +204,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("profile", choices=PROFILES)
+    parser.add_argument("--nas", required=True, help="NAS address (LAN IPs stay out of git)")
     parser.add_argument("--disk", default="/dev/sda")
     parser.add_argument("--drill", action="store_true")
     parser.add_argument("--no-reboot", action="store_true")
     args = parser.parse_args()
 
     cfg = load_profile(args.profile)
+    cfg["nas"] = args.nas
     preflight(cfg, args.disk, args.drill)
     password = ask_password(cfg["user"])
     install(cfg, args.disk, args.drill, password)

@@ -2,7 +2,6 @@
 **/config/
 Vaultwarden/data/
 
-!Homepage/configSeafile/.env
 Seafile/data/
 __pycache__/
 .pytest_cache/

@@ -19,9 +19,6 @@
     "github-cli",
     "python-msgpack"
   ],
-  "aur": [
-    "mergerfs"
-  ],
   "nfs": [
     {
       "export": "/mnt/Main/media",
